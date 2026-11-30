@@ -1,0 +1,949 @@
+﻿<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PIXEL LAB FINAL — Ашық сабақ</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap');
+*{box-sizing:border-box}
+:root{--blue:#08639d;--navy:#092d60;--gold:#dba94e}
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{font-family:Montserrat,Arial,sans-serif;background:#daf2ff;color:var(--navy);font-weight:800}
+button,input,select{font:inherit}
+button{border:0;border-radius:13px;padding:12px 20px;font-weight:900;cursor:pointer;background:#d5f0ff;color:var(--navy)}
+button:hover{filter:brightness(.94)}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e7a932}
+.primary{background:linear-gradient(125deg,#179ddd,#085590);color:white}
+.gold{background:linear-gradient(#ffe9aa,#e2af4d)}
+header{height:65px;background:#09284d;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:7px 16px}
+.brand{font-size:19px;font-weight:900}
+.brand small{display:block;font-size:11px;color:#a5e2ff;margin-top:4px}
+.controls{display:flex;align-items:center;gap:7px;font-size:15px;flex-wrap:wrap}
+.controls button{background:#244d76;color:#fff;padding:8px 12px}
+#timer{color:#83e6ff}
+#stage{height:calc(100dvh - 123px);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+#screen{position:absolute;width:1280px;height:720px;transform-origin:center center;background:linear-gradient(130deg,#fff,#e8f8ff 60%,#e4fff1);border:5px solid white;border-radius:25px;overflow:hidden;box-shadow:0 13px 30px #11618c27;padding:23px 34px}
+#screen:before,#screen:after{content:"";position:absolute;width:115px;height:115px;opacity:.1;pointer-events:none;background:repeating-conic-gradient(#10a9d7 0 25%,transparent 0 50%) 0 0/30px 30px}
+#screen:before{left:-38px;bottom:-38px}
+#screen:after{right:-38px;top:-38px}
+.ribbon{display:table;margin:0 auto 14px;padding:10px 32px;border:3px solid var(--gold);border-radius:45px;background:linear-gradient(#fff,#c2eeff);font-size:30px;font-weight:900;box-shadow:0 5px 0 #a2dbe8;text-align:center}
+.banner{background:linear-gradient(100deg,#083f77,#117caa,#083f77);border:3px solid var(--gold);border-radius:35px;text-align:center;color:white;padding:12px 20px;font-size:34px;font-weight:900;margin-bottom:22px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.panel{background:linear-gradient(#fff,#eaf9ff);border:2px solid #b5dfea;border-radius:20px;padding:17px;min-width:0}
+.panel h3{font-size:24px;margin:0 0 12px;padding:9px;background:linear-gradient(90deg,#d0f3ff,#bdf3df);border:2px solid #dfbd78;border-radius:30px;text-align:center;font-weight:900}
+.panel p{font-size:22px;line-height:1.45;margin:10px 0;font-weight:800}
+.center{text-align:center}
+.emoji{font-size:100px;text-align:center;margin:10px}
+.info{background:#d8f4ff;border-left:6px solid #168cd0;border-radius:14px;padding:14px 18px;font-size:22px;font-weight:800}
+.cta{display:flex;justify-content:center;gap:12px;margin-top:16px}
+.big{font-size:28px;font-weight:900}
+.step{background:#e6f6ff;border:2px solid #bce4f2;border-radius:14px;padding:12px 17px;margin:9px 0;font-size:22px;font-weight:900}
+.pixelRow{display:flex;justify-content:center;gap:16px;margin:45px 0}
+.pixelBtn{height:105px;width:110px;font-size:48px;border:5px solid #ffffffa6;box-shadow:0 9px 0 #153b5930;color:white;border-radius:20px}
+.pixelBtn:nth-child(7n+1){background:linear-gradient(#6ccaff,#1877ce)}
+.pixelBtn:nth-child(7n+2){background:linear-gradient(#ffe976,#e5a11d)}
+.pixelBtn:nth-child(7n+3){background:linear-gradient(#96ea77,#27a75b)}
+.pixelBtn:nth-child(7n+4){background:linear-gradient(#bca1ff,#7456c9)}
+.pixelBtn:nth-child(7n+5){background:linear-gradient(#ffb192,#e6644c)}
+.pixelBtn:nth-child(7n+6){background:linear-gradient(#78e6dd,#128f9b)}
+.pixelBtn:nth-child(7n+7){background:linear-gradient(#f4a5da,#b64ba7)}
+.pixelBtn.done{outline:5px solid #23a95d}
+.names{display:grid;grid-template-columns:1fr 1fr;gap:7px 16px}
+.name{background:#e4f6ff;border:1px solid #abd7ed;border-radius:10px;padding:7px 12px;font-weight:900;font-size:18px}
+.teamBox .name{font-size:18px;margin:5px 0}
+.scoreBig{font-size:34px;font-weight:900;color:#0878ad}
+.smallBtn{font-size:16px;padding:9px 14px}
+.art{height:265px;width:100%;border:6px solid #194777;border-radius:16px;overflow:hidden;background:#e7f3ff}
+.paintbar{height:42px;display:flex;justify-content:space-around;align-items:center;background:#ecf4fa;font-size:16px}
+.scenery{height:100%;position:relative;background:linear-gradient(#95defd 0 70%,#70d47d 70%)}
+.scenery .sun{position:absolute;left:45px;top:25px;font-size:65px}
+.scenery .cloud{position:absolute;right:115px;top:10px;font-size:80px}
+.scenery .tree{position:absolute;left:35%;bottom:30px;font-size:110px}
+.scenery .house{position:absolute;right:10%;bottom:25px;font-size:110px}
+.pixelFlower{display:grid;grid-template-columns:repeat(9,23px);justify-content:center;gap:2px;margin:17px auto}
+.pixelFlower i{width:23px;height:23px;display:block}
+.toolArt{height:130px;background:#e0f7ff;border-radius:15px;display:grid;place-items:center;font-size:70px}
+.notebook{background:#e4f6ff;padding:13px;border-radius:14px;margin:9px 0;font-size:22px}
+.notebook b{display:block;font-size:24px;color:#0872b4}
+.twoLists{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gradeRow{display:grid;grid-template-columns:minmax(0,1fr) 65px 65px 65px 72px;align-items:center;gap:8px;background:#e5f5ff;border-radius:10px;padding:7px 9px;margin:6px 0;font-size:16px;font-weight:900}
+.gradeRow select{width:60px;padding:6px;border:2px solid #9acfe8;border-radius:9px;font-weight:900;background:white}
+.gradeRow.head{background:#a9e3ff;font-size:15px}
+.resultRow{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#e3f5ff;border:2px solid #b5def0;border-radius:12px;padding:12px 15px;margin:9px 0;font-size:19px;font-weight:900}
+.resultRow strong{font-size:21px;color:#0877b6;white-space:nowrap}
+#paint{background:white;width:100%;height:300px;border:3px solid #9bcfe9;border-radius:15px;touch-action:none}
+#overlay{display:none;position:fixed;inset:0;background:#05182abd;z-index:50;align-items:center;justify-content:center}
+#overlay.show{display:flex}
+.dialog{width:min(850px,94vw);max-height:90vh;overflow:auto;background:white;border:4px solid var(--gold);border-radius:24px;padding:26px;text-align:center}
+.dialog h2{font-size:32px;margin:15px 0}
+.dialog .answer{background:#d8f7e5;padding:15px;border-radius:14px;margin:16px 0;font-size:26px}
+#nav{height:58px;background:#ddf5ff;display:flex;align-items:center;justify-content:space-between;padding:5px 20px;gap:10px}
+#nav strong{font-size:20px}
+#nav button{font-size:17px}
+.resultNotice{text-align:center;font-size:23px;font-weight:900;margin:12px}
+.seasons{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.seasons div{background:#e5f7ff;padding:15px;border-radius:16px;font-size:60px;text-align:center}
+.seasons small{display:block;font-size:20px}
+
+
+
+/* PIXEL BALANCED LAYOUT V6 START */
+
+/* Keep one fixed 16:9 canvas */
+#screen {
+    display: block !important;
+    position: absolute !important;
+    width: 1280px !important;
+    height: 720px !important;
+    min-height: 720px !important;
+    max-height: 720px !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+    transform-origin: center center !important;
+}
+
+/* Entire slide content scales as one unit */
+#screen > .balanced-content {
+    position: absolute !important;
+    top: 0;
+    left: 0;
+    width: 1212px !important;
+    height: auto !important;
+    max-height: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: flow-root !important;
+    transform-origin: top left !important;
+}
+
+/* Restore natural heights of cards */
+#screen .grid2,
+#screen .grid3 {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    align-items: stretch !important;
+}
+
+#screen .panel {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+}
+
+#screen .panel p {
+    font-weight: 800 !important;
+    line-height: 1.4 !important;
+    color: #103d78 !important;
+}
+
+#screen .panel h3,
+#screen .name,
+#screen .step,
+#screen .notebook {
+    font-weight: 900 !important;
+    color: #08386f !important;
+}
+
+/* Balanced team layout */
+#screen .teamBox .names {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    align-content: start !important;
+}
+
+#screen .teamBox .name {
+    font-size: 18px !important;
+    line-height: 1.3 !important;
+    padding: 8px !important;
+    overflow-wrap: anywhere;
+}
+
+#screen .teamBox > .center {
+    margin-top: 12px !important;
+}
+
+#screen .scoreBig {
+    font-size: 34px !important;
+    font-weight: 900 !important;
+}
+
+/* Clear headings */
+#screen .ribbon {
+    font-size: 30px !important;
+    line-height: 1.2 !important;
+    margin-bottom: 14px !important;
+}
+
+#screen .banner {
+    font-size: 34px !important;
+    line-height: 1.2 !important;
+    margin-bottom: 20px !important;
+}
+
+/* Controls remain inside the slide */
+#screen .cta {
+    display: flex !important;
+    justify-content: center !important;
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+    margin-top: 15px !important;
+}
+
+/* Student score grids */
+#screen .gradeRow {
+    min-height: 0 !important;
+}
+
+#screen .resultRow {
+    margin: 7px 0 !important;
+    font-weight: 900 !important;
+}
+
+/* PIXEL BALANCED LAYOUT V6 END */
+</style>
+</head>
+<body>
+<header>
+<div class="brand">🎨 PIXEL LAB PRO
+<small>РАСТРЛЫҚ КЕСКІНДЕРДІ ӨҢДЕУ ҚҰРАЛДАРЫ · 5–6 СЫНЫП</small></div>
+<div class="controls">
+<span id="clock"></span>
+<span id="timer">45:00</span>
+<button onclick="toggleTimer()">⏯</button>
+<button onclick="resetTimer()">↺</button>
+<button onclick="changeZoom(-10)">−</button>
+<span id="zoomLabel">100%</span>
+<button onclick="changeZoom(10)">+</button>
+<button onclick="fullScreen()">⛶</button>
+</div>
+</header>
+
+<div id="stage">
+<div id="screen"></div>
+</div>
+
+<div id="nav">
+<button onclick="previous()">← АЛДЫҢҒЫ БЕТ</button>
+<strong id="pageLabel">1 / 17</strong>
+<button class="primary" onclick="next()">КЕЛЕСІ БЕТ →</button>
+</div>
+
+<div id="overlay" onclick="if(event.target===this)hideOverlay()">
+<div class="dialog" id="dialog"></div>
+</div>
+
+<script>
+"use strict";
+
+const $=id=>document.getElementById(id);
+const defaults=[
+"Бақыт Тұнық","Есіргелді Амина","Керімқұлұлы Бейбарыс",
+"Мұратбай Алихан","Нұрболат Амина","Байбішек Раяна",
+"Қажетдин Томирис","Тұрсынқұл Айзере","Ұқанбай Алишер",
+"Ұрман Бақжан","Шакерған Қарақат","Шермаған Нұрсұлтан"
+];
+const keys={
+ students:"pixelFinalStudents1",
+ grades:"pixelFinalGrades1",
+ groups:"pixelFinalGroups1",
+ points:"pixelFinalPoints1"
+};
+function load(key,fallback){
+ try{const x=JSON.parse(localStorage.getItem(key));return x??fallback}
+ catch{return fallback}
+}
+function save(key,value){localStorage.setItem(key,JSON.stringify(value))}
+let students=load(keys.students,[...defaults]);
+if(!Array.isArray(students))students=[...defaults];
+let grades=load(keys.grades,{});
+let groups=load(keys.groups,[[],[]]);
+let points=load(keys.points,[0,0]);
+if(!Array.isArray(groups)||groups.length!==2)groups=[[],[]];
+if(!Array.isArray(points)||points.length!==2)points=[0,0];
+let page=0,zoom=100,seconds=2700,running=false,answersOpened=new Set();
+let resultVisible=false;
+const title=(a,b)=>`<div class="ribbon">${a}</div><div class="banner">${b}</div>`;
+const panel=(head,body)=>`<div class="panel"><h3>${head}</h3>${body}</div>`;
+const button=(text,fn,cls="primary")=>`<button class="${cls}" onclick="${fn}">${text}</button>`;
+const notice=t=>`<div class="info">${t}</div>`;
+const scenery=()=>`<div class="art"><div class="paintbar"><span>Paint</span><span>✏️ Құралдар</span><span>▢ Фигуралар</span><span>🎨 Түстер</span></div><div class="scenery"><span class="sun">☀️</span><span class="cloud">☁️</span><span class="tree">🌳</span><span class="house">🏠</span></div></div>`;
+
+const questions=[
+["Растрлық кескін неден тұрады?","Пиксельдерден тұрады."],
+["Пиксель деген не?","Суреттің ең кіші элементі."],
+["Paint бағдарламасының қызметі қандай?","Сурет салу және өңдеу."],
+["Ерекшелеу құралы не үшін қажет?","Қажетті сурет бөлігін белгілеу үшін."],
+["Ctrl+C қандай команда?","Көшіру."],
+["Қабат не үшін қолданылады?","Сурет бөліктерін бөлек өңдеу үшін."],
+["Кадрлау дегеніміз не?","Суреттің артық шеттерін алып тастау."]
+];
+const tasks=[
+"3 түрлі шеңбер сал.",
+"Фигураның көшірмесін жаса.",
+"Күн мен бұлт сал.",
+"Ағашты салып, орнын өзгерт.",
+"Төртбұрыштың контурын өзгерт.",
+"Суретке мәтін енгіз.",
+"Екі бірдей гүл сал.",
+"Оюды көшіріп көбейт.",
+"Фигураны 90° бұр.",
+"Табиғат суретін кадрла.",
+"Фон мен мәтінді бөлек қабаттарға орналастыр.",
+"Суретті PNG түрінде сақта."
+];
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ })[c]);
+}
+function shuffled(a){
+ a=[...a];
+ for(let i=a.length-1;i>0;i--){
+ const j=Math.floor(Math.random()*(i+1));
+ [a[i],a[j]]=[a[j],a[i]];
+ }
+ return a;
+}
+function groupNames(i){
+ return groups[i].filter(n=>students.includes(n));
+}
+function teamCard(i){
+ return panel(i===0?"🟦 1-ТОП — ПИКСЕЛЬ":"🎨 2-ТОП — ПАЛИТРА",
+ `<div class="teamBox"><div class="names">${
+ groupNames(i).map(n=>`<div class="name">${escapeHTML(n)}</div>`).join("")
+ ||'<div class="name">Топты бөліңіз</div>'
+ }</div><div class="center"><div class="scoreBig">${points[i]} ұпай</div>
+ ${button("+1",`teamPoint(${i},1)`)}
+ ${button("−1",`teamPoint(${i},-1)`,"gold")}</div></div>`);
+}
+function splitTeams(){
+ const a=shuffled(students);
+ groups=[[],[]];a.forEach((n,i)=>groups[i%2].push(n));
+ points=[0,0];
+ save(keys.groups,groups);save(keys.points,points);render();
+}
+function teamPoint(i,n){
+ points[i]=Math.max(0,points[i]+n);
+ save(keys.points,points);render();
+}
+function manageStudents(){
+ const rows=defaults.concat(students.filter(n=>!defaults.includes(n)));
+ showOverlay(`<h2>ОҚУШЫЛАРДЫ БАСҚАРУ</h2><p>Сабаққа қатысатындар: ${students.length}</p>
+ <div class="names">${rows.map(n=>`<div class="name">${escapeHTML(n)}
+ <button class="smallBtn" onclick="toggleStudent('${escapeJS(n)}')">${students.includes(n)?"✕ Алу":"➕ Қосу"}</button>
+ </div>`).join("")}</div>
+ <p>${button("ЖАБУ","hideOverlay()")}</p>`);
+}
+function escapeJS(s){return s.replace(/\\/g,"\\\\").replace(/'/g,"\\'")}
+function toggleStudent(n){
+ if(students.includes(n))students=students.filter(x=>x!==n);
+ else students.push(n);
+ save(keys.students,students);
+ groups=groups.map(g=>g.filter(x=>students.includes(x)));
+ save(keys.groups,groups);
+ render();manageStudents();
+}
+function randomStudent(){
+ if(!students.length)return;
+ showOverlay(`<h2>🎲 КЕЗДЕЙСОҚ ОҚУШЫ</h2><h2>${
+ escapeHTML(students[Math.floor(Math.random()*students.length)])
+ }</h2>${button("ЖАБУ","hideOverlay()")}`);
+}
+function openQuestion(i){
+ const q=questions[i];
+ answersOpened.add(i);
+ showOverlay(`<div class="ribbon">${i+1}-СҰРАҚ</div>
+ <h2>${q[0]}</h2>
+ <div id="answerBox" class="answer" style="display:none">${q[1]}</div>
+ ${button("ЖАУАБЫН КӨРСЕТУ","revealAnswer()")}
+ ${button("ЖАБУ","hideOverlay()","gold")}
+ <div class="cta">
+ ${button("🟦 ПИКСЕЛЬ +1",`award(${i},0)`)}
+ ${button("🎨 ПАЛИТРА +1",`award(${i},1)`)}
+ </div>`);
+}
+function revealAnswer(){$("answerBox").style.display="block"}
+function award(q,team){
+ if(!awarded.has(q)){
+ awarded.add(q);points[team]++;save(keys.points,points);
+ }
+ hideOverlay();render();
+}
+let awarded=new Set();
+function showOverlay(html){$("dialog").innerHTML=html;$("overlay").classList.add("show")}
+function hideOverlay(){$("overlay").classList.remove("show")}
+
+function gradeValue(n,i){return (grades[n]||[0,0,0])[i]||0}
+function gradeLine(n){
+ const total=[0,1,2].reduce((a,i)=>a+gradeValue(n,i),0);
+ return `<div class="gradeRow">
+ <span>${escapeHTML(n)}</span>
+ ${[3,3,4].map((max,i)=>`<select onchange="setGrade('${escapeJS(n)}',${i},this.value)">${
+ Array.from({length:max+1},(_,v)=>`<option value="${v}" ${gradeValue(n,i)===v?"selected":""}>${v}</option>`).join("")
+ }</select>`).join("")}
+ <b id="total-${students.indexOf(n)}">${total}/10</b></div>`;
+}
+function setGrade(n,i,value){
+ const max=[3,3,4][i];
+ const row=grades[n]||[0,0,0];
+ row[i]=Math.min(max,Math.max(0,Number(value)||0));
+ grades[n]=row;save(keys.grades,grades);
+ const target=$("total-"+students.indexOf(n));
+ if(target)target.textContent=row.reduce((a,b)=>a+b,0)+"/10";
+}
+function gradeColumn(arr){
+ return `<div class="panel"><div class="gradeRow head"><b>ОҚУШЫ</b><b>ЖЕКЕ</b><b>ЖҰП</b><b>ТОП</b><b>БАРЛЫҒЫ</b></div>
+ ${arr.map(gradeLine).join("")}</div>`;
+}
+function resultsColumn(arr){
+ return `<div>${arr.map(n=>{
+ const s=grades[n]||[0,0,0];
+ return `<div class="resultRow"><span>${escapeHTML(n)}</span><strong>${s.reduce((a,b)=>a+Number(b||0),0)} / 10</strong></div>`;
+ }).join("")}</div>`;
+}
+function pixelTiles(){
+ return `<div class="pixelRow">${questions.map((q,i)=>`<button class="pixelBtn ${answersOpened.has(i)?"done":""}" onclick="openQuestion(${i})">${i+1}</button>`).join("")}</div>`;
+}
+
+const screens=[
+()=>title("ИНФОРМАТИКА · АШЫҚ САБАҚ","РАСТРЛЫҚ КЕСКІНДЕРДІ ӨҢДЕУ ҚҰРАЛДАРЫ")+
+`<div class="grid2">${panel("🎨 PAINT ӘЛЕМІ",scenery())}${panel("ЦИФРЛЫҚ ӨНЕРГЕ ҚОШ КЕЛДІҢ!",`<div class="emoji">💻🖌️</div><p class="center big">5–6 СЫНЫП · 45 МИНУТ</p><p class="center">Ерекшелеу · Жылжыту · Кадрлау · Қабаттар</p>`)}</div>`,
+
+()=>title("2-КЕЗЕҢ · САБАҚ МАҚСАТЫ","БҮГІН НЕ ҮЙРЕНЕМІЗ?")+
+`<div class="grid3">${panel("🎯 ОҚУ МАҚСАТЫ",`<div class="emoji">🎯</div><p>5.2.2.2 — ерекшелеу, жылжыту, кадрлау және қабаттарды қолдану.</p>`)}
+${panel("🖌️ САБАҚ МАҚСАТЫ",`<div class="emoji">🖌️</div><p>Растрлық кескіндерді жасау және өңдеу.</p>`)}
+${panel("🏆 НӘТИЖЕ",`<div class="emoji">🏆</div><p>Суретті салады, көшіреді, жылжытады және сақтайды.</p>`)}</div>`,
+
+()=>title("3-КЕЗЕҢ · ТОПҚА БӨЛУ","ПИКСЕЛЬ ЖӘНЕ ПАЛИТРА")+
+`<div class="grid2">${teamCard(0)}${teamCard(1)}</div>
+<div class="cta">${button("🎲 РАНДОМ БӨЛУ","splitTeams()")}
+${button("👥 ОҚУШЫЛАРДЫ БАСҚАРУ","manageStudents()","gold")}
+${button("КЕЗДЕЙСОҚ ОҚУШЫ","randomStudent()")}
+${button("СЛАЙДҚА ӨТУ →","go(3)")}</div>`,
+
+()=>title("4-КЕЗЕҢ · ҮЙ ТАПСЫРМАСЫН ТЕКСЕРУ","ПИКСЕЛЬ ҚҰПИЯСЫ")+
+`<div class="grid2">${panel("СҰРАҚТАРҒА ДАЙЫНСЫҢ БА?",`<div class="emoji">🎲</div><p class="center">7 түрлі түсті пиксельдің бірін таңдап, сұраққа жауап береміз.</p>`)}
+${panel("ОЙЫН ЕРЕЖЕСІ",`<div class="step">1. Топ сұрақ таңдайды.</div><div class="step">2. Ауызша жауап береді.</div><div class="step">3. Дұрыс жауапқа +1 ұпай.</div>`)}</div>
+<div class="cta">${button("🎮 ОЙЫНДЫ АШУ →","go(4)")}</div>`,
+
+()=>title("5-КЕЗЕҢ · ТОПТЫҚ ОЙЫН","ПИКСЕЛЬ ҚҰПИЯСЫ")+
+`<p class="center big">Нөмірді бас — сұрақ ашылады!</p>${pixelTiles()}
+<div class="center big">Ашылған сұрақтар: ${answersOpened.size}/7</div>
+<div class="cta">${button("← СЛАЙДҚА ОРАЛУ","go(3)","gold")}
+${button("🟦 ${points[0]} ҰПАЙ","go(2)")}
+${button("🎨 ${points[1]} ҰПАЙ","go(2)")}</div>`,
+
+()=>title("6-КЕЗЕҢ · ЖАҢА ТАҚЫРЫП","РАСТР ЖӘНЕ ПИКСЕЛЬ")+
+`<div class="grid2">${panel("РАСТРЛЫҚ КЕСКІН",`<div class="emoji">🌺🔎</div><p>Көптеген кішкентай түсті нүктеден тұратын сурет.</p>`)}
+${panel("ПИКСЕЛЬ",`<div id="pixelFlower" class="pixelFlower"></div><p>Кескіннің ең кіші элементі — пиксель.</p>`)}</div>
+<div class="info">🔎 Растрлық суретті үлкейтсек, жеке-жеке пиксельдер көрінеді.</div>`,
+
+()=>title("7-КЕЗЕҢ · PAINT БАҒДАРЛАМАСЫ","ГРАФИКАЛЫҚ РЕДАКТОР")+
+`<div class="grid2">${panel("PAINT ТЕРЕЗЕСІ",scenery())}
+${panel("НЕГІЗГІ БӨЛІКТЕРІ",`<div class="step">1. Мәзір жолағы</div><div class="step">2. Құралдар</div><div class="step">3. Фигуралар</div><div class="step">4. Түстер палитрасы</div><div class="step">5. Жұмыс аймағы</div>`)}</div>`,
+
+()=>title("8-КЕЗЕҢ · НЕГІЗГІ ҚҰРАЛДАР","СУРЕТТІ ӨҢДЕУ")+
+`<div class="grid3">${panel("ЕРЕКШЕЛЕУ",`<div class="toolArt">▣</div><p>Қажетті бөлікті белгілейміз.</p>`)}
+${panel("ЖЫЛЖЫТУ",`<div class="toolArt">↔️</div><p>Таңдалған нысанды жылжытамыз.</p>`)}
+${panel("КАДРЛАУ",`<div class="toolArt">✂️</div><p>Артық шеттерін қиып аламыз.</p>`)}</div>
+<div class="info">Қосымша: Ctrl+C — көшіру · Ctrl+V — қою · Ctrl+Z — болдырмау.</div>`,
+
+()=>title("9-КЕЗЕҢ · ДӘПТЕРМЕН ЖҰМЫС","3 МАҢЫЗДЫ ТЕРМИН")+
+`<div class="grid2">${panel("ДӘПТЕРГЕ ЖАЗЫП АЛ!",`<div class="emoji">📒✏️</div><p class="center">Терминдерді жазып, ауызша түсіндір.</p>`)}
+${panel("ТЕРМИНДЕР",`<div class="notebook"><b>1. Растрлық кескін</b>Пиксельдерден тұратын сурет.</div>
+<div class="notebook"><b>2. Пиксель</b>Кескіннің ең кіші элементі.</div>
+<div class="notebook"><b>3. Графикалық редактор</b>Сурет жасауға және өңдеуге арналған бағдарлама.</div>`)}</div>`,
+
+()=>title("10-КЕЗЕҢ · ЦИФРЛЫҚ ШЕБЕРХАНА","ЦИФРЛЫҚ ШЕБЕРХАНАҒА ҚОШ КЕЛДІҢІЗ!")+
+`<div class="grid2">${panel("🎨 ЖАС СУРЕТШІЛЕР",scenery())}
+${panel("ОРЫНДАУ РЕТІ",`<div class="step">1. Ноутбукке орналас.</div><div class="step">2. Paint-ты аш.</div><div class="step">3. Сурет сал және өңде.</div><div class="step">4. Жұмысты сақта.</div>`)}</div>
+<div class="info">Компьютерде қауіпсіздік ережесін сақта!</div>`,
+
+()=>title("11-КЕЗЕҢ · ЖЕКЕ ЖҰМЫС","ӘР ОҚУШЫҒА ЖЕКЕ ТАПСЫРМА")+
+`<div class="grid2">${panel("ОҚУШЫНЫ ТАҢДА",`<div class="emoji">🧩</div>
+<select id="individualSelect" style="font-size:20px;width:100%;padding:12px" onchange="showIndividual()">
+${students.map((n,i)=>`<option value="${i}">${escapeHTML(n)}</option>`).join("")}</select>
+<p id="individualTask" class="center"></p>`)}
+${panel("ЖҰМЫСТЫ ОРЫНДА",`<div class="step">1. Тапсырманы оқы.</div><div class="step">2. Paint-та орында.</div><div class="step">3. Дайын болғанда мұғалімге көрсет.</div>
+<div class="info">Жеке жұмыс: 3 баллға дейін.</div>`)}</div>
+<div class="cta">${button("📝 БАҒАЛАУҒА ӨТУ →","go(11)")}</div>`,
+
+()=>title("12-КЕЗЕҢ · БАҒАЛАУ","ЦИФРЛЫҚ ПРОГРЕСС")+
+`<p class="center" style="font-size:20px;margin:0 0 10px">Оқушыларға балл қой: жеке 3 + жұптық 3 + топтық 4.</p>
+<div class="twoLists">${gradeColumn(students.slice(0,Math.ceil(students.length/2)))}
+${gradeColumn(students.slice(Math.ceil(students.length/2)))}</div>
+<div class="cta">${button("← ЖЕКЕ ЖҰМЫСҚА ОРАЛУ","go(10)","gold")}
+${button("БАҒАЛАУДЫ АЯҚТАУ →","go(12)")}</div>`,
+
+()=>title("13-КЕЗЕҢ · САБАҚТЫ ҚОРЫТЫНДЫЛАУ","БҮГІН НЕ ҮЙРЕНДІК?")+
+`<div class="grid3">${panel("🔎 ЕРЕКШЕЛЕУ",`<div class="emoji">▣</div><p>Қажетті аумақты таңдау.</p>`)}
+${panel("↔️ ЖЫЛЖЫТУ",`<div class="emoji">↔️</div><p>Нысанды басқа орынға апару.</p>`)}
+${panel("✂️ КАДРЛАУ",`<div class="emoji">✂️</div><p>Артық бөлікті алып тастау.</p>`)}</div>
+<div class="info center">Суретті өңдеу құралдарын және қабаттардың қызметін қайталадық.</div>`,
+
+()=>title("14-КЕЗЕҢ · ҚОРЫТЫНДЫ НӘТИЖЕ","3 + 3 + 4 = 10 БАЛЛ")+
+`<div class="grid3">${panel("👤 ЖЕКЕ ЖҰМЫС",`<div class="emoji">3️⃣</div><p class="center">3 балл</p>`)}
+${panel("👥 ЖҰПТЫҚ ЖҰМЫС",`<div class="emoji">3️⃣</div><p class="center">3 балл</p>`)}
+${panel("🏆 ТОПТЫҚ ЖҰМЫС",`<div class="emoji">4️⃣</div><p class="center">4 балл</p>`)}</div>
+<div class="cta">${button("📊 НӘТИЖЕЛЕРДІ КӨРУ","showResults()")}</div>
+<div id="resultArea">${resultVisible?resultContents():"<p class='center big'>Батырманы басқанда барлық оқушының нәтижесі ашылады.</p>"}</div>`,
+
+()=>title("15-КЕЗЕҢ · ҮЙ ТАПСЫРМАСЫ","МЕНІҢ СҮЙІКТІ ЖЫЛ МЕЗГІЛІМ")+
+`<div class="grid2">${panel("ЖЫЛ МЕЗГІЛДЕРІ",`<div class="seasons"><div>🌸<small>Көктем</small></div><div>☀️<small>Жаз</small></div><div>🍂<small>Күз</small></div><div>❄️<small>Қыс</small></div></div>`)}
+${panel("ҮЙДЕ ОРЫНДА",`<div class="step">1. Өзіңе ұнайтын мезгілді таңда.</div><div class="step">2. Paint-та суретін сал.</div><div class="step">3. Мәтін қосып, суретті сақта.</div><div class="step">4. Компьютер болмаса, эскиз салып кел.</div>`)}</div>`,
+
+()=>title("16-КЕЗЕҢ · РЕФЛЕКСИЯ","ПИКСЕЛЬДІ СӨЙЛЕТ!")+
+`<div class="grid3">${panel("🟢 МЕН ТҮСІНДІМ",`<div class="emoji">😊</div><p>Бүгін мен ... түсіндім.</p>${button("ТАҢДАУ","reflect('Түсіндім')")}`)}
+${panel("🔵 МЕН ҮЙРЕНДІМ",`<div class="emoji">🤩</div><p>Бүгін мен ... үйрендім.</p>${button("ТАҢДАУ","reflect('Үйрендім')")}`)}
+${panel("🟠 МАҒАН ҚИЫН БОЛДЫ",`<div class="emoji">🤔</div><p>Маған ... қиын болды.</p>${button("ТАҢДАУ","reflect('Қиын болды')")}`)}</div>
+<div class="center big" id="reflection"></div>`,
+
+()=>title("17-КЕЗЕҢ · ҚОШТАСУ","НАЗАРЛАРЫҢЫЗҒА РАҚМЕТ!")+
+`<div class="center"><div style="font-size:145px;margin:35px">🎨 💻 🖌️</div>
+<h1 style="font-size:48px;color:#075d98">БҮГІНГІ БІЛІМ — ЕРТЕҢГІ ЖЕТІСТІК!</h1>
+<div class="info">Сабақ аяқталды. Жарайсыңдар, жас суретшілер!</div>
+<p class="big">BY DARKHAN</p></div>`
+];
+
+function resultContents(){
+ const half=Math.ceil(students.length/2);
+ return `<div class="twoLists">${resultsColumn(students.slice(0,half))}
+ ${resultsColumn(students.slice(half))}</div>`;
+}
+function showResults(){resultVisible=true;$("resultArea").innerHTML=resultContents();fitScreen()}
+function reflect(t){$("reflection").textContent="Таңдалды: "+t}
+function showIndividual(){
+ const box=$("individualSelect");if(!box)return;
+ const i=Number(box.value||0);
+ $("individualTask").textContent=students[i]?(students[i]+": "+tasks[i%tasks.length]):"Оқушы жоқ";
+}
+function render(){
+ if(page<0)page=0;if(page>=screens.length)page=screens.length-1;
+ $("screen").innerHTML=screens[page]();
+ $("pageLabel").textContent=(page+1)+" / "+screens.length;
+ if(page===5)buildFlower();
+ if(page===10)showIndividual();
+ requestAnimationFrame(fitScreen);
+}
+function go(n){page=Math.max(0,Math.min(screens.length-1,n));render()}
+function next(){go(page+1)}
+function previous(){go(page-1)}
+function fitScreen(){
+ const stage=$("stage"),screen=$("screen");
+ const s=Math.min((stage.clientWidth-20)/1280,(stage.clientHeight-12)/720);
+ screen.style.transform=`scale(${Math.max(.01,s*zoom/100)})`;
+}
+function changeZoom(n){zoom=Math.max(50,Math.min(150,zoom+n));$("zoomLabel").textContent=zoom+"%";fitScreen()}
+function fullScreen(){if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.()}
+function buildFlower(){
+ const e=$("pixelFlower");if(!e)return;
+ const rows=["000111000","001111100","011121110","111222111","011121110","001121100","000121000"];
+ rows.join("").split("").forEach(c=>{
+ const x=document.createElement("i");
+ x.style.background=c==="0"?"#d9f5ff":c==="1"?"#ed4f98":"#ffd63b";
+ e.appendChild(x);
+ });
+}
+function clock(){
+ $("clock").textContent=new Intl.DateTimeFormat("kk-KZ",{
+ timeZone:"Asia/Almaty",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false
+ }).format(new Date());
+}
+function timerDisplay(){
+ $("timer").textContent=String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0");
+}
+function toggleTimer(){running=!running}
+function resetTimer(){running=false;seconds=2700;timerDisplay()}
+setInterval(()=>{clock();if(running&&seconds>0){seconds--;timerDisplay();if(!seconds){running=false;alert("45 минут аяқталды!")}}},1000);
+window.addEventListener("resize",fitScreen);
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape"){hideOverlay();return}
+ if($("overlay").classList.contains("show"))return;
+ if(["INPUT","SELECT","TEXTAREA"].includes(document.activeElement.tagName))return;
+ if(e.key==="ArrowRight")next();
+ if(e.key==="ArrowLeft")previous();
+});
+function selfCheck(){
+ const problems=[];
+ if(screens.length!==17)problems.push("Слайд саны");
+ if(questions.length!==7)problems.push("Ойын сұрақтары");
+ if(defaults.length!==12)problems.push("Оқушылар");
+ if([3,3,4].reduce((a,b)=>a+b,0)!==10)problems.push("Бағалау жүйесі");
+ const expected=["stage","screen","pageLabel","overlay","dialog","timer"];
+ expected.forEach(id=>{if(!$(id))problems.push(id)});
+ console.log("PIXEL LAB CHECK:",problems.length?problems:"Негізгі құрылым тексерілді");
+}
+// DARKHAN PAIR GROUP STAGES V1
+
+// Keep the original grading page.
+const savedGradingScreen = screens.splice(11, 1)[0];
+
+// 12 - Pair work, 13 - Group work.
+screens.splice(11, 0,
+
+() => title("12-КЕЗЕҢ · ЖҰПТЫҚ ЖҰМЫС", "ОЮДЫ ТОЛЫҚТЫР!") +
+`<div class="grid2">
+  ${panel("СИММЕТРИЯЛЫ ОЮ", `
+    <div class="center" style="font-size:94px;color:#bd2650;margin:15px 0">
+      ❦ ↔ ❦
+    </div>
+    <div class="info center">6 МИНУТ · 3 БАЛЛ</div>
+    <p class="center">Оюдың бір бөлігін көшіріп, екінші жағына орналастыр.</p>
+  `)}
+  ${panel("ОРЫНДАУ РЕТІ", `
+    <div class="step">1. Ою бөлігін ерекшеле — 1 балл.</div>
+    <div class="step">2. Көшірмесін жаса — 1 балл.</div>
+    <div class="step">3. Бұрып, дұрыс орналастыр — 1 балл.</div>
+    <p class="center">Жұппен ақылдасып орындаңдар!</p>
+  `)}
+</div>
+<div class="cta">
+  ${button("ТОПТЫҚ ЖҰМЫСҚА ӨТУ →", "go(12)")}
+</div>`,
+
+() => title("13-КЕЗЕҢ · ТОПТЫҚ ЖҰМЫС", "ПИКСЕЛЬ ЖӘНЕ ПАЛИТРА") +
+`<div class="grid2">
+  ${panel("🟦 ПИКСЕЛЬ ТОБЫ", `
+    <div class="emoji" style="font-size:70px">🧩</div>
+    <p class="center">Фигураларды қолданып, ою-өрнек құрастырыңдар.</p>
+    <div class="info center">ЕРЕКШЕЛЕУ · КӨШІРУ · БҰРУ</div>
+    <div class="cta">
+      ${button("+1 ҰПАЙ", "teamPoint(0,1)")}
+      ${button("−1 ҰПАЙ", "teamPoint(0,-1)", "gold")}
+    </div>
+    <p class="center">Жиналғаны: ${points[0]} ұпай</p>
+  `)}
+  ${panel("🎨 ПАЛИТРА ТОБЫ", `
+    <div class="emoji" style="font-size:70px">🌸</div>
+    <p class="center">Гүл бейнесін салып, көшіріп, әртүрлі түске бояңдар.</p>
+    <div class="info center">ФИГУРАЛАР · ТҮСТЕР · КӨШІРУ</div>
+    <div class="cta">
+      ${button("+1 ҰПАЙ", "teamPoint(1,1)")}
+      ${button("−1 ҰПАЙ", "teamPoint(1,-1)", "gold")}
+    </div>
+    <p class="center">Жиналғаны: ${points[1]} ұпай</p>
+  `)}
+</div>
+<div class="cta">
+  ${button("САБАҚТЫ ҚОРЫТЫНДЫЛАУ →", "go(13)")}
+</div>`
+);
+
+// Move grading after the lesson summary.
+screens.splice(14, 0, savedGradingScreen);
+
+// Individual work now leads to pair work.
+const previousIndividual = screens[10];
+screens[10] = () => previousIndividual().replace(
+  "📝 БАҒАЛАУҒА ӨТУ →",
+  "👥 ЖҰПТЫҚ ЖҰМЫС →"
+);
+
+// Summary immediately follows group work.
+const previousSummary = screens[13];
+screens[13] = () =>
+  previousSummary()
+  .replace("13-КЕЗЕҢ ·", "14-КЕЗЕҢ ·") +
+  `<div class="cta">
+    ${button("БАҒАЛАУҒА ӨТУ →", "go(14)")}
+  </div>`;
+
+// Grades: return to summary, then proceed to results.
+const previousGrading = screens[14];
+screens[14] = () => previousGrading()
+  .replace("12-КЕЗЕҢ ·", "15-КЕЗЕҢ ·")
+  .replace('go(10)', 'go(13)')
+  .replace('go(12)', 'go(15)');
+
+// Renumber the remaining lesson titles.
+const stageUpdates = [
+  [15, "14-КЕЗЕҢ ·", "16-КЕЗЕҢ ·"],
+  [16, "15-КЕЗЕҢ ·", "17-КЕЗЕҢ ·"],
+  [17, "16-КЕЗЕҢ ·", "18-КЕЗЕҢ ·"],
+  [18, "17-КЕЗЕҢ ·", "19-КЕЗЕҢ ·"]
+];
+
+stageUpdates.forEach(([index, oldTitle, newTitle]) => {
+  const original = screens[index];
+  screens[index] = () => original().replace(oldTitle, newTitle);
+});
+
+// Validate the new order.
+if (screens.length !== 19) {
+  console.error("Кезеңдер саны дұрыс емес:", screens.length);
+}
+clock();timerDisplay();selfCheck();render();
+</script>
+<script id="pixel-balanced-layout-v6">
+(function () {
+    "use strict";
+
+    const BASE_WIDTH = 1280;
+    const BASE_HEIGHT = 720;
+    const CONTENT_WIDTH = 1212;
+    const MARGIN = 20;
+
+    const stage = document.getElementById("stage");
+    const screen = document.getElementById("screen");
+
+    if (!stage || !screen) return;
+
+    let pending = false;
+
+    function wrapContent() {
+        let wrapper = screen.querySelector(
+            ":scope > .balanced-content"
+        );
+
+        if (wrapper) return wrapper;
+
+        wrapper = document.createElement("div");
+        wrapper.className = "balanced-content";
+
+        while (screen.firstChild) {
+            wrapper.appendChild(screen.firstChild);
+        }
+
+        screen.appendChild(wrapper);
+        return wrapper;
+    }
+
+    function fit() {
+        const content = wrapContent();
+
+        content.style.transform = "none";
+        content.style.left = "0px";
+        content.style.top = "0px";
+
+        // Measure all visible slide content.
+        const naturalHeight = Math.max(
+            content.scrollHeight,
+            content.offsetHeight,
+            1
+        );
+
+        const fitScale = Math.min(
+            1,
+            (BASE_WIDTH - MARGIN * 2) / CONTENT_WIDTH,
+            (BASE_HEIGHT - MARGIN * 2) / naturalHeight
+        );
+
+        const scale = Math.max(0.01, fitScale);
+
+        const displayWidth = CONTENT_WIDTH * scale;
+        const displayHeight = naturalHeight * scale;
+
+        content.style.transform = `scale(${scale})`;
+
+        content.style.left =
+            ((BASE_WIDTH - displayWidth) / 2) + "px";
+
+        content.style.top =
+            ((BASE_HEIGHT - displayHeight) / 2) + "px";
+
+        // Preserve the original stage-fitting behavior.
+        const zoomPercent =
+            typeof zoom === "number" ? zoom : 100;
+
+        const outerScale = Math.min(
+            (stage.clientWidth - 20) / BASE_WIDTH,
+            (stage.clientHeight - 12) / BASE_HEIGHT
+        );
+
+        screen.style.transform =
+            `scale(${Math.max(0.01,outerScale * zoomPercent / 100)})`;
+    }
+
+    function schedule() {
+        if (pending) return;
+        pending = true;
+
+        requestAnimationFrame(() => {
+            pending = false;
+            fit();
+        });
+    }
+
+    // Refit whenever render() replaces slide content.
+    const observer = new MutationObserver(schedule);
+
+    observer.observe(screen, {
+        childList: true
+    });
+
+    window.addEventListener("resize", schedule);
+    window.addEventListener("load", schedule);
+
+    document.addEventListener("click", () => {
+        requestAnimationFrame(schedule);
+    }, true);
+
+    document.addEventListener("change", schedule, true);
+
+    if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(schedule);
+    }
+
+    schedule();
+})();
+</script>
+<!-- SLIDE5 SCORE FIX START -->
+<script>
+(function () {
+    "use strict";
+
+    function getPoints() {
+        if (Array.isArray(window.points)) return window.points;
+        if (window.state && Array.isArray(window.state.points)) return window.state.points;
+        return [0, 0];
+    }
+
+    function replaceLiteralScoreText() {
+        const pts = getPoints();
+
+        document.querySelectorAll("body *").forEach(el => {
+            if (el.children.length > 0) return;
+
+            const txt = (el.textContent || "").trim();
+            if (!txt) return;
+
+            if (
+                txt.includes('${points[0]}') ||
+                txt.includes('${points[1]}')
+            ) {
+                el.textContent = txt
+                    .replaceAll('${points[0]}', String(pts[0]))
+                    .replaceAll('${points[1]}', String(pts[1]));
+            }
+        });
+    }
+
+    function fixSlide5Buttons() {
+        const pts = getPoints();
+        const clickable = Array.from(
+            document.querySelectorAll("button, .btn, a, [role='button']")
+        );
+
+        const scoreBtns = clickable.filter(el => {
+            const t = (el.textContent || "").trim().toLowerCase();
+            return (
+                t.includes("ұпай") ||
+                t.includes("points") ||
+                t.includes('${points[0]}') ||
+                t.includes('${points[1]}')
+            );
+        });
+
+        if (scoreBtns.length >= 2) {
+            scoreBtns[0].textContent = "🟦 Пиксель " + pts[0] + " ұпай";
+            scoreBtns[1].textContent = "🎨 Палитра " + pts[1] + " ұпай";
+        }
+    }
+
+    function refreshSlide5() {
+        replaceLiteralScoreText();
+        fixSlide5Buttons();
+    }
+
+    # 5-бет қайта салынса да дұрыстап тұрады
+    if (typeof window.render === "function" && !window.render.__slide5FixWrapped) {
+        const oldRender = window.render;
+        window.render = function () {
+            const result = oldRender.apply(this, arguments);
+            requestAnimationFrame(refreshSlide5);
+            setTimeout(refreshSlide5, 80);
+            return result;
+        };
+        window.render.__slide5FixWrapped = true;
+    }
+
+    document.addEventListener("click", function () {
+        setTimeout(refreshSlide5, 50);
+        setTimeout(refreshSlide5, 150);
+    }, true);
+
+    window.addEventListener("load", refreshSlide5);
+    setInterval(refreshSlide5, 700);
+})();
+</script>
+<!-- SLIDE5 SCORE FIX END -->
+<!-- DARKHAN RESTART BUTTON V1 -->
+<style>
+#restartLessonBtn {
+    background: linear-gradient(135deg,#ffdb75,#eda43d);
+    color: #082f61;
+    border: 2px solid #fff0ac;
+    border-radius: 14px;
+    padding: 10px 17px;
+    font-size: 15px;
+    font-weight: 900;
+    white-space: nowrap;
+}
+</style>
+<script>
+(function(){
+    function restartLesson(){
+        const confirmed = confirm(
+            "Сабақты басынан бастаймыз ба?\n\n" +
+            "Таймер, ойын және топ ұпайлары қайта басталады.\n" +
+            "Оқушылардың есімдері мен бағалары сақталады."
+        );
+
+        if (!confirmed) return;
+
+        // Ойынның уақытша нәтижелерін қалпына келтіру
+        localStorage.setItem("pixelFinalPoints1", JSON.stringify([0,0]));
+
+        // Сайтты бірінші беттен ашу үшін белгілейміз
+        sessionStorage.setItem("darkhanRestartLesson", "1");
+
+        location.reload();
+    }
+
+    const controls = document.querySelector(".controls");
+    if (controls && !document.getElementById("restartLessonBtn")) {
+        const btn = document.createElement("button");
+        btn.id = "restartLessonBtn";
+        btn.type = "button";
+        btn.textContent = "🔄 БАСЫНАН БАСТАУ";
+        btn.addEventListener("click", restartLesson);
+        controls.prepend(btn);
+    }
+
+    // Бет қайта жүктелгеннен кейін
+    if (sessionStorage.getItem("darkhanRestartLesson") === "1") {
+        sessionStorage.removeItem("darkhanRestartLesson");
+
+        window.addEventListener("load", function(){
+            if (typeof go === "function") go(0);
+            if (typeof resetTimer === "function") resetTimer();
+
+            try {
+                if (typeof answersOpened !== "undefined") answersOpened.clear();
+                if (typeof awarded !== "undefined") awarded.clear();
+                if (typeof points !== "undefined") {
+                    points[0] = 0;
+                    points[1] = 0;
+                }
+            } catch(e) {}
+
+            if (typeof render === "function") render();
+        });
+    }
+})();
+</script>
+</body>
+</html>
+
+
+
+
+
+
